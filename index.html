@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novoalvo interativo</title>
+<meta name="claude:search" content="Versão interativa do site do Novoalvo, grupo da UFABC que usa dados ômicos e inteligência artificial para reposicionar fármacos e projetar moléculas para o sistema nervoso central. Quem visita gira um cérebro 3D, filtra um gráfico vulcão, explora grafos de genes e de fármacos, encaixa uma molécula na proteína e testa a barreira hematoencefálica. Fundo preto, verde fluorescente e amarelo para os fármacos.">
+<link rel="stylesheet" href="estilo.css"></head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header><div>
+  <a class="marca" href="#inicio"><img src="logo.svg" alt="Novoalvo" width="892" height="254"><small>UFABC</small></a>
+  <div class="ferramentas">
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button type="button" id="abre-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav id="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#objetivos">Objetivos</a><a href="#doencas">Doenças</a><a href="#como-funciona">Explore o método</a><a href="#bancos">Bancos de dados</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a></nav>
+</div></header>
+
+<main id="conteudo">
+<section class="hero" id="inicio">
+  <div class="cena" id="cena" aria-hidden="true">
+    <div class="tecido"><canvas></canvas></div>
+    <div class="lente"><div class="vidro"><canvas></canvas></div><img src="icone.svg" alt="" width="296" height="296"></div>
+  </div>
+  <div class="texto">
+    <h1>O próximo remédio para o sistema nervoso pode já existir. Ou nascer dentro de um computador.</h1>
+    <p class="lead">Na UFABC, usamos dados ômicos e inteligência artificial para ler a assinatura das doenças do sistema nervoso central. Com ela, vasculhamos milhares de fármacos conhecidos em busca de novos usos e projetamos e triamos novas moléculas in silico, testadas por simulação antes de chegar a qualquer bancada.</p>
+  </div>
+</section>
+
+<section class="faixa" id="sobre"><div class="wrap duas">
+  <div>
+    <h2>Dois caminhos para um novo tratamento</h2>
+    <p>Criar um remédio do zero custa mais de um bilhão de dólares e leva cerca de quinze anos. Por isso trabalhamos em duas frentes, ambas no computador. As duas partem da “assinatura molecular” da doença, ou seja, quais genes ficam mais ligados ou mais desligados nos pacientes.</p>
+    <div class="rotas" role="group" aria-label="Escolha um caminho para ver no diagrama">
+      <button type="button" data-rota="a" aria-pressed="true"><i data-ic="capsula"></i><span><strong>Reposicionar</strong>Pegar um remédio que já existe, com efeitos e segurança já estudados, e descobrir que ele serve para outra doença. Procuramos o espelho da doença entre milhares de fármacos conhecidos.</span></button>
+      <button type="button" data-rota="b" aria-pressed="false"><i data-ic="molecula"></i><span><strong>Desenvolver novas moléculas</strong>Projetar e testar por simulação, in silico, antes de chegar a qualquer bancada. A assinatura aponta as proteínas-alvo em que as moléculas novas precisam se encaixar.</span></button>
+    </div>
+  </div>
+  <figure class="rota-a" id="fluxo"><svg viewBox="0 0 560 520" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Da assinatura da doença saem dois caminhos, fármacos que já existem e moléculas novas, que chegam aos candidatos para testes">
+    <path d="M170 72h220" stroke="var(--contorno)" stroke-width="2"/>
+    <g stroke-width="12" class="genes"><path d="M186 64V30" stroke="var(--verde)"/><path d="M217 80V112" stroke="var(--azul)"/><path d="M248 64V42" stroke="var(--verde)"/><path d="M280 64V20" stroke="var(--verde)"/><path d="M312 80V120" stroke="var(--azul)"/><path d="M343 64V46" stroke="var(--verde)"/><path d="M374 80V102" stroke="var(--azul)"/></g>
+    <text x="280" y="152" text-anchor="middle">Assinatura da doença</text>
+    <g class="ra" data-rota="a"><path class="via" id="va1" d="M250 168C230 200 140 190 130 236"/><path class="via" id="va2" d="M130 338C130 392 190 392 238 408"/>
+      <g stroke="var(--amarelo)" stroke-width="2.5" fill="var(--amarelo)" fill-opacity=".16"><rect x="82" y="246" width="76" height="26" rx="13"/><rect x="102" y="280" width="76" height="26" rx="13"/><path d="M120 246v26M140 280v26"/></g>
+      <text x="130" y="330" text-anchor="middle">Fármacos que já existem</text>
+      <circle class="bola" r="6"><animateMotion dur="2.2s" repeatCount="indefinite" path="M250 168C230 200 140 190 130 236"/></circle><circle class="bola" r="6"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M130 338C130 392 190 392 238 408"/></circle></g>
+    <g class="rb" data-rota="b"><path class="via" d="M310 168C330 200 420 190 430 236"/><path class="via" d="M430 338C430 392 370 392 322 408"/>
+      <g stroke="var(--amarelo)" stroke-width="2.5"><path d="M416 246l13 7.500v15l-13 7.500-13-7.500v-15z"/><path d="M442 261l13 7.500v15l-13 7.500-13-7.500v-15z" fill="var(--amarelo)" fill-opacity=".3"/><path d="M416 276l13 7.500v15l-13 7.500-13-7.500v-15z"/></g>
+      <text x="430" y="330" text-anchor="middle">Moléculas novas</text>
+      <circle class="bola" r="6"><animateMotion dur="2.2s" repeatCount="indefinite" path="M310 168C330 200 420 190 430 236"/></circle><circle class="bola" r="6"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M430 338C430 392 370 392 322 408"/></circle></g>
+    <path d="M226 418h36a18 18 0 0 0 36 0h36v44a12 12 0 0 1-12 12h-84a12 12 0 0 1-12-12z" fill="var(--verde)" fill-opacity=".2" stroke="var(--verde)" stroke-width="2.500"/>
+    <path d="M280 403l12 7v14l-12 7-12-7v-14z" stroke="var(--amarelo)" stroke-width="2.500" fill="var(--amarelo)" fill-opacity=".35"/>
+    <text x="280" y="506" text-anchor="middle">Candidatos para testes</text>
+  </svg></figure>
+</div></section>
+
+<section class="faixa borda" id="objetivos"><div class="wrap">
+  <h2>Objetivos do projeto</h2>
+  <ul class="objetivos">
+    <li tabindex="0"><i data-ic="funil"></i><h3>Descobrir novos tratamentos</h3><p>Reposicionar fármacos já existentes, que já têm segurança conhecida, e desenvolver novas moléculas, projetadas e testadas por simulação, para tratar doenças do sistema nervoso.</p></li>
+    <li tabindex="0"><i data-ic="neuronio"></i><h3>Abranger o sistema nervoso como um todo</h3><p>Aplicar os mesmos métodos a diversas doenças que afetam diferentes partes do sistema nervoso central.</p></li>
+    <li tabindex="0"><i data-ic="livro"></i><h3>Divulgar ciência e formar pessoas</h3><p>Produzir material didático e de divulgação sobre reposicionamento de fármacos e desenvolvimento de moléculas in silico.</p></li>
+  </ul>
+</div></section>
+
+<section class="corpo" id="doencas">
+  <div class="palco3d"><canvas id="cerebro" role="img" aria-label="Modelo ilustrativo em 3D do cérebro, da medula e dos olhos, com a região da doença escolhida em destaque"></canvas><p class="dica">Arraste para girar. Clique nos círculos.</p></div>
+  <div class="painel">
+    <h2>Condições que estudamos</h2>
+    <p>Elas são muito diferentes entre si, mas a pergunta que fazemos é a mesma. Quais genes mudam, e que remédio conhecido os empurra de volta?</p>
+    <div class="abas" role="tablist" aria-label="Doenças" id="abas-doencas"></div>
+    <div id="texto-doenca" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="faixa borda" id="como-funciona"><div class="wrap">
+  <h2>Do dado ao candidato</h2>
+  <p class="lead">Doenças do sistema nervoso central alteram de forma coordenada a expressão de milhares de genes. Esse perfil indica os processos biológicos afetados, os módulos gênicos envolvidos e as proteínas com maior potencial como alvo terapêutico. Integramos dados ômicos, biologia de redes e modelagem molecular em um único fluxo.</p>
+  <ol class="etapas">
+    <li><a href="#assinatura"><i data-ic="assinatura"></i><h3>Assinatura molecular</h3><p>Usamos dados ômicos para identificar as alterações moleculares que caracterizam cada doença.</p></a></li>
+    <li><a href="#rede"><i data-ic="rede"></i><h3>Redes de coexpressão e grafos</h3><p>Construímos redes para avaliar os módulos funcionais e os genes centrais de cada doença.</p></a></li>
+    <li><a href="#docking"><i data-ic="docking"></i><h3>Docking e redocking</h3><p>Simulamos como fármacos conhecidos e novas moléculas se encaixam nas proteínas-alvo.</p></a></li>
+    <li><a href="#barreira"><i data-ic="barreira"></i><h3>Barreira hematoencefálica</h3><p>Avaliamos propriedades físico-químicas para estimar se os candidatos chegam ao sistema nervoso central.</p></a></li>
+  </ol>
+  <p class="aviso-lab">Você pode experimentar cada etapa a seguir. Genes, compostos e valores dos simuladores são fictícios e servem para explicar o método; não são resultados do grupo.</p>
+</div></section>
+
+<section class="lab" id="assinatura"><div class="wrap">
+  <div class="cab"><i data-ic="assinatura"></i><div><p class="etapa">Etapa 1</p><h2>Quais genes mudaram de verdade?</h2><p>Cada ponto é um gene. Quanto mais alto, menos provável que a diferença seja acaso; quanto mais longe do centro, maior a mudança. Mova os filtros e veja a assinatura se formar.</p></div></div>
+  <div class="quadro larga">
+    <div class="tela"><canvas id="vulcao" role="img" aria-label="Gráfico vulcão com 900 genes simulados"></canvas></div>
+    <div class="lateral">
+      <label for="v-fc">Mudança mínima (log₂) <output id="o-fc"></output></label><input type="range" id="v-fc" min="0" max="2.5" step="0.1" value="1">
+      <label for="v-fdr">Taxa de falsas descobertas <output id="o-fdr"></output></label><input type="range" id="v-fdr" min="0" max="6" step="1" value="4">
+      <label for="v-n">Pessoas por grupo <output id="o-n"></output></label><input type="range" id="v-n" min="3" max="30" step="1" value="12">
+      <p class="placar" id="placar-genes" aria-live="polite"></p>
+      <button type="button" class="btn" id="v-novo">Sortear outra coorte</button>
+    </div>
+    <div class="calor"><p id="calor-titulo"></p><canvas id="calor" role="img" aria-label="Mapa de calor dos genes selecionados em cada pessoa"></canvas></div>
+  </div>
+</div></section>
+
+<section class="lab" id="espelho"><div class="wrap">
+  <div class="cab"><i data-ic="espelho"></i><div><p class="etapa">Reposicionamento</p><h2>Que fármaco é o espelho da doença?</h2><p>A doença está no centro. Cada cápsula é um composto: quanto mais perto, mais forte a relação. À esquerda ficam os que revertem a assinatura; à direita, os que a imitam. Linhas finas ligam compostos com efeito parecido.</p></div></div>
+  <div class="quadro">
+    <div class="tela"><canvas id="farmacos" role="img" aria-label="Grafo que liga a doença a 24 compostos fictícios"></canvas></div>
+    <div class="lateral">
+      <div class="grupo" role="group" aria-label="Filtrar compostos" id="f-filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="reverte" aria-pressed="false">Revertem</button><button type="button" data-f="imita" aria-pressed="false">Imitam</button></div>
+      <h3 id="f-nome"></h3><p id="f-texto" aria-live="polite"></p>
+      <div class="barras" id="f-barras" aria-hidden="true"></div>
+      <p class="nota">Cada coluna é um gene. Verde sobe, azul desce. A comparação segue a ideia do <a href="https://doi.org/10.1016/j.cell.2017.10.049" target="_blank" rel="noopener">Connectivity Map</a>.</p>
+      <button type="button" class="btn" id="f-melhor">Achar o melhor espelho</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="lab" id="rede"><div class="wrap">
+  <div class="cab"><i data-ic="rede"></i><div><p class="etapa">Etapa 2</p><h2>Quem são os genes centrais?</h2><p>Genes que sobem e descem juntos ficam ligados. Arraste os nós, clique em um deles para ver os vizinhos e mude a exigência da correlação para fazer a rede se partir em módulos.</p></div></div>
+  <div class="quadro">
+    <div class="tela"><canvas id="coexp" role="img" aria-label="Rede de coexpressão com 56 genes simulados em quatro módulos"></canvas></div>
+    <div class="lateral">
+      <label for="r-lim">Correlação mínima <output id="o-lim"></output></label><input type="range" id="r-lim" min="0.4" max="0.9" step="0.02" value="0.6">
+      <button type="button" class="btn" id="r-hub">Mostrar o gene mais conectado</button>
+      <h3 id="r-nome"></h3><p id="r-texto" aria-live="polite"></p>
+      <hr>
+      <h3>Esse módulo existe ou é acaso?</h3>
+      <p>Embaralhamos as ligações 300 vezes, mantendo o número de vizinhos de cada gene, e contamos quantas ligações internas o acaso produz.</p>
+      <div class="grupo" role="group" aria-label="Grupo de genes a testar"><button type="button" data-nulo="modulo">Testar o módulo verde</button><button type="button" data-nulo="acaso">Testar genes sorteados</button></div>
+      <canvas id="nulo" role="img" aria-label="Distribuição do acaso em 300 redes embaralhadas"></canvas>
+      <p id="nulo-texto" aria-live="polite">Escolha um grupo para rodar a simulação.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="lab" id="docking"><div class="wrap">
+  <div class="cab"><i data-ic="docking"></i><div><p class="etapa">Etapa 3</p><h2>Encaixe a molécula na proteína</h2><p>Arraste a molécula amarela até o bolso: ao largar, ela se acomoda sozinha no encaixe mais próximo. Gire até a energia ficar o mais baixa possível.</p><p> Depois peça ao computador que procure sozinho: é o redocking, o teste em que já se conhece a resposta certa.</p></div></div>
+  <div class="quadro">
+    <div class="tela"><canvas id="encaixe" tabindex="0" role="application" aria-label="Simulador de encaixe. Setas movem a molécula, as teclas A e D giram."></canvas></div>
+    <div class="lateral">
+      <div class="medidas"><p><b id="d-energia"></b>energia de encaixe<br>(unidades arbitrárias)</p><p><b id="d-rmsd"></b>distância até a<br>pose conhecida</p></div>
+      <div class="medidor" aria-hidden="true"><span id="d-barra"></span></div>
+      <p id="d-texto" aria-live="polite"></p>
+      <p class="nota">Dica: solte a molécula dentro da cavidade e deixe que ela se ajeite; depois use os botões de girar para afinar o encaixe.</p>
+      <div class="grupo"><button type="button" id="d-esq">Girar à esquerda</button><button type="button" id="d-dir">Girar à direita</button></div>
+      <button type="button" class="btn primary" id="d-busca">Deixar o computador procurar</button>
+      <button type="button" class="btn" id="d-solta">Soltar a molécula</button>
+      <label class="marca-caixa" for="d-ref"><input type="checkbox" id="d-ref">Mostrar a pose conhecida</label>
+      <p class="nota">Modelo em duas dimensões, com atração, repulsão e uma ligação de hidrogênio. Distância abaixo de 2 Å é o critério usual para confiar no programa.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="lab" id="barreira"><div class="wrap">
+  <div class="cab"><i data-ic="barreira"></i><div><p class="etapa">Etapa 4</p><h2>O candidato chega ao sistema nervoso central?</h2><p>Os vasos do sistema nervoso central têm uma parede muito seletiva. Mude as propriedades da molécula e acompanhe a nota CNS MPO, que vai de 0 a 6 e estima se o perfil dela combina com fármacos do sistema nervoso central.</p></div></div>
+  <div class="quadro">
+    <div class="tela"><canvas id="vaso" role="img" aria-label="Corte ilustrativo da barreira hematoencefálica com moléculas tentando passar"></canvas></div>
+    <div class="lateral">
+      <div class="grupo" role="group" aria-label="Perfis de exemplo" id="b-perfis"></div>
+      <div id="b-controles"></div>
+      <p class="placar" id="b-nota" aria-live="polite"></p>
+      <p class="nota">Cálculo de <a href="https://doi.org/10.1021/cn100008c" target="_blank" rel="noopener">Wager e colaboradores (2010)</a>. O logD é estimado para uma base. A nota ajuda a priorizar; não mede a passagem pela barreira, e a animação é ilustrativa.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="faixa borda" id="bancos"><div class="wrap">
+  <h2>24 bancos de dados, um só mapa</h2>
+  <p class="lead">O projeto cruza informações de genes, fármacos, proteínas e estruturas moleculares vindas de bancos do mundo todo. Clique em um nó para saber para que serve cada um.</p>
+  <div class="mapa">
+    <div class="tela"><svg id="grafo-bancos" role="group" aria-label="Grafo com 11 categorias e 24 bancos de dados"></svg></div>
+    <div class="lateral">
+      <label for="busca">Buscar</label><input type="search" id="busca" placeholder="Ex.: proteína, docking, GEO" autocomplete="off">
+      <div id="banco-info" aria-live="polite"></div>
+      <div class="fichas" id="fichas"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="faixa borda" id="equipe"><div class="wrap equipe">
+  <canvas id="gente" aria-hidden="true"></canvas>
+  <div><h2>Equipe</h2><p class="lead">Somos estudantes e pesquisadores da Universidade Federal do ABC.</p><p>Em breve, quem faz o projeto: a apresentação de cada integrante será publicada aqui.</p></div>
+</div></section>
+
+<section class="faixa borda" id="contato"><div class="wrap">
+  <div class="cab"><i data-ic="rede"></i><div><h2>Contato</h2><p>Tem interesse em colaborar com o projeto, propor ideias ou dar feedback? Escreva para a gente.</p></div></div>
+  <p class="acoes"><a class="btn primary" id="copia-email" href="mailto:neurogen112ia@gmail.com">neurogen112ia@gmail.com</a><span id="aviso-email" role="status"></span></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><p class="nome"><img src="icone.svg" alt="" width="40" height="40">Novoalvo</p><p>Universidade Federal do ABC · Santo André e São Bernardo do Campo, SP</p></div>
+  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#objetivos">Objetivos</a><a href="#doencas">Doenças</a><a href="#como-funciona">Explore o método</a><a href="#bancos">Bancos de dados</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a></nav>
+  <p class="aviso">As informações deste site têm finalidade científica e educativa. Elas não substituem orientação médica: não inicie, troque ou interrompa um medicamento por conta própria.</p>
+</div></footer>
+
+<script src="idioma.js"></script><script src="base.js"></script><script src="capa.js"></script><script src="cerebro.js"></script><script src="assinatura.js"></script><script src="espelho.js"></script><script src="rede.js"></script><script src="docking.js"></script><script src="barreira.js"></script><script src="bancos.js"></script>
+</body></html>
