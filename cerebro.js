@@ -5,10 +5,10 @@
   if (!cv) return;
 
   var DOENCAS = [
-    { id: 'epilepsia', nome: 'Epilepsia', p: [.62, -.55, .8], alfinete: 1, regiao: 'lobo temporal', alvos: { temporal: 1 },
+    { id: 'epilepsia', nome: 'Epilepsia', p: [.5, -.62, .78], alfinete: 1, regiao: 'lobo temporal', alvos: { temporal: 1, hipocampo: 1 },
       resumo: 'Crises recorrentes causadas por atividade elétrica anormal no cérebro. Cerca de um terço dos pacientes não responde bem aos medicamentos.',
       texto: 'A epilepsia atinge cerca de 50 milhões de pessoas no mundo. Uma parte importante delas continua tendo crises mesmo com tratamento, o que torna a busca por novas opções especialmente relevante.' },
-    { id: 'demencias', nome: 'Demências', p: [.5, -.3, .5], alfinete: 1, regiao: 'córtex e hipocampo', alvos: { cortex: 1, hipocampo: 1 },
+    { id: 'demencias', nome: 'Demências', p: [.05, -.25, .31], alfinete: 1, regiao: 'córtex e hipocampo', alvos: { cortex: 1, hipocampo: 1 },
       resumo: 'Perda progressiva de memória e de outras funções cognitivas. A Doença de Alzheimer é a causa mais comum.',
       texto: 'As demências afetam mais de 55 milhões de pessoas no mundo, e a Doença de Alzheimer responde pela maior parte dos casos. A maioria dos tratamentos disponíveis alivia sintomas, e os mais recentes retardam o avanço da doença de forma modesta. Usamos dados de expressão gênica de tecido cerebral humano para construir a assinatura da doença e buscar fármacos que atuem no sentido oposto.' },
     { id: 'lesao-medular', nome: 'Lesão medular', p: [-.38, -1.7, 0], alfinete: 1, regiao: 'medula espinhal', alvos: { medula: 1, raiz: 1 },
@@ -17,7 +17,7 @@
     { id: 'envelhecimento', nome: 'Envelhecimento', p: [0, .2, 0], tudo: 1, regiao: 'todo o sistema nervoso',
       resumo: 'Com a idade, o cérebro passa por mudanças moleculares que reduzem suas funções e aumentam o risco de doenças neurodegenerativas.',
       texto: 'O envelhecimento não é uma doença, mas é o principal fator de risco para várias condições do sistema nervoso central, como as demências. Entender sua assinatura molecular ajuda a separar o que é próprio da idade do que é próprio de cada doença.' },
-    { id: 'retinose-pigmentar', nome: 'Retinose pigmentar', p: [1.5, -.5, .4], alfinete: 1, regiao: 'retina', alvos: { retina: 1 },
+    { id: 'retinose-pigmentar', nome: 'Retinose pigmentar', p: [1.3, -.52, .45], alfinete: 1, regiao: 'retina', alvos: { retina: 1 },
       resumo: 'Doença genética que degenera aos poucos as células da retina sensíveis à luz e leva à perda progressiva da visão.',
       texto: 'A retina faz parte do sistema nervoso central. A retinose pigmentar é hereditária e pode ser causada por alterações em dezenas de genes diferentes. Na maioria dos casos, ainda não há tratamento que interrompa a perda das células da retina.' },
     { id: 'outras', nome: 'Outras doenças do SNC', p: [0, 0, 0], alvos: {},
@@ -38,14 +38,26 @@
       var px = s[0] * 1.3 * raio, py = s[1] * .84 * raio + .2, pz = s[2] * .95 * raio, lat = Math.abs(pz);
       if (py < .05 && px < -.25) py *= .8;                      /* base occipital achatada */
       if (px > .65) py += .1 * (px - .65);                      /* lobo frontal sobe um pouco */
-      if (py > -.34 && py < -.12 && lat > .5 && px > -.5) continue;   /* fissura lateral */
-      var temporal = py < -.3 && lat > .48 && px > -.55;
-      ps.push([px, temporal ? py - .08 : py, pz, temporal ? 'temporal' : 'cortex', raio < .99 ? 1.1 : 1.9]);
+      var yf = -.22 - .17 * px;                                 /* a fissura lateral sobe para trás */
+      if (py < yf && lat > .46 && px > -.6) continue;           /* abaixo dela quem fica é o lobo temporal */
+      ps.push([px, py, pz, 'cortex', raio < .99 ? 1.1 : 1.9]);
     }
-    for (i = 0; i < 220; i++) {                                 /* hipocampo: arco em cada hemisfério */
-      t = r(); a = -.5 + t * 2.1;
-      ps.push([.25 + Math.cos(a) * .55 + (r() - .5) * .07, -.3 + Math.sin(a) * .3 + (r() - .5) * .07,
-        (i % 2 ? 1 : -1) * (.42 + t * .1) + (r() - .5) * .06, 'hipocampo', 2.1]);
+    for (i = 0; i < 640; i++) {
+      /* Lobo temporal: corpo próprio, pendurado abaixo da fissura lateral e
+         acompanhando a inclinação dela. Polo temporal à frente, atrás do olho. */
+      var s4 = dir(), tx = .2 + s4[0] * .62;
+      ps.push([tx, -.4 - .17 * tx + s4[1] * .2,
+        (i % 2 ? 1 : -1) * (.64 + s4[2] * .26), 'temporal', 1.9]);
+    }
+    for (i = 0; i < 260; i++) {
+      /* Hipocampo: lobo temporal medial, no assoalho do corno temporal do ventrículo
+         lateral. t = 0 é a cabeça, à frente e mais lateral; o corpo corre para trás na
+         horizontal; a cauda sobe e se aproxima da linha média, por trás do tálamo. */
+      t = r(); a = r() * 6.2832;
+      var hesp = .075 + .025 * Math.cos(t * 3.1416);          /* cabeça mais grossa que a cauda */
+      var hx = .42 - t * .7, hy = -.33 + .3 * t * t, hz = .4 - .18 * t;
+      ps.push([hx + (r() - .5) * .06, hy + Math.cos(a) * hesp,
+        (i % 2 ? 1 : -1) * (hz + Math.sin(a) * hesp), 'hipocampo', 2.1]);
     }
     for (i = 0; i < 420; i++) {                                 /* cerebelo */
       var s2 = dir(); raio = 1 + .06 * Math.sin(9 * s2[1]);
@@ -66,13 +78,18 @@
     }
     for (i = 0; i < 320; i++) {                                 /* olhos: a casca de trás é a retina */
       var s3 = dir(), atras = s3[0] < -.12;
-      ps.push([1.5 + s3[0] * .3, -.5 + s3[1] * .3, (i % 2 ? 1 : -1) * .4 + s3[2] * .3,
+      ps.push([1.46 + s3[0] * .2, -.52 + s3[1] * .2, (i % 2 ? 1 : -1) * .45 + s3[2] * .2,
         atras ? 'retina' : 'olho', atras ? 2.1 : 1.4]);
     }
-    for (i = 0; i < 130; i++) {                                 /* nervos ópticos até o quiasma */
+    for (i = 0; i < 150; i++) {                                 /* nervos ópticos até o quiasma */
       t = r();
-      ps.push([1.46 - t * .7 + (r() - .5) * .05, -.5 - t * .04,
-        (i % 2 ? 1 : -1) * .4 * (1 - t) + (r() - .5) * .05, 'nervo', 1.4]);
+      ps.push([1.26 - t * .81 + (r() - .5) * .04, -.52 + t * .06 + (r() - .5) * .04,
+        (i % 2 ? 1 : -1) * .45 * (1 - t) + (r() - .5) * .04, 'nervo', 1.4]);
+    }
+    for (i = 0; i < 80; i++) {                                  /* tratos ópticos, do quiasma ao geniculado */
+      t = r();
+      ps.push([.45 - t * .5 + (r() - .5) * .04, -.46 + t * .08 + (r() - .5) * .04,
+        (i % 2 ? 1 : -1) * t * .28 + (r() - .5) * .04, 'nervo', 1.4]);
     }
     return ps;
   })();
